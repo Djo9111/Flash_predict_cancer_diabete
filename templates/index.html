@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prédictions des Maladies</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        h1 {
+            text-align: center;
+            color: #0056b3;
+        }
+        h2 {
+            color: #007bff;
+        }
+        form {
+            background: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        input[type="text"], select {
+            width: calc(100% - 22px);
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .logo {
+            display: block;
+            margin: 0 auto 20px auto;
+            max-width: 100px; /* Ajustez la taille de l'image */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img src="{{ url_for('static', filename='logo.jpg') }}" alt="Logo" class="logo">
+
+        <h1>Prédictions des Maladies</h1>
+
+        <!-- Formulaire pour le cancer du sein -->
+        <h2>Prédire le Cancer du Sein</h2>
+        <form action="/predict_cancer" method="POST">
+            <label for="model_type">Choisir le modèle:</label>
+            <select name="model_type" id="model_type">
+                <option value="KNN">KNN</option>
+                <option value="Naive Bayes">Naive Bayes</option>
+            </select>
+            <br><br>
+
+            <!-- Caractéristiques pour le cancer du sein (préremplies pour un résultat malin) -->
+            <label for="radius_mean">radius_mean:</label>
+            <input type="text" name="radius_mean" value="17.5" required><br>
+
+            <label for="texture_mean">texture_mean:</label>
+            <input type="text" name="texture_mean" value="25.0" required><br>
+
+            <label for="perimeter_mean">perimeter_mean:</label>
+            <input type="text" name="perimeter_mean" value="110.0" required><br>
+
+            <label for="area_mean">area_mean:</label>
+            <input type="text" name="area_mean" value="700.0" required><br>
+
+            <label for="smoothness_mean">smoothness_mean:</label>
+            <input type="text" name="smoothness_mean" value="0.14" required><br>
+
+            <label for="compactness_mean">compactness_mean:</label>
+            <input type="text" name="compactness_mean" value="0.25" required><br>
+
+            <label for="concavity_mean">concavity_mean:</label>
+            <input type="text" name="concavity_mean" value="0.40" required><br>
+
+            <label for="concave_points_mean">concave_points_mean:</label>
+            <input type="text" name="concave_points_mean" value="0.20" required><br>
+
+            <label for="symmetry_mean">symmetry_mean:</label>
+            <input type="text" name="symmetry_mean" value="0.25" required><br>
+
+            <label for="fractal_dimension_mean">fractal_dimension_mean:</label>
+            <input type="text" name="fractal_dimension_mean" value="0.07" required><br>
+
+            <label for="radius_se">radius_se:</label>
+            <input type="text" name="radius_se" value="1.5" required><br>
+
+            <label for="texture_se">texture_se:</label>
+            <input type="text" name="texture_se" value="0.8" required><br>
+
+            <label for="perimeter_se">perimeter_se:</label>
+            <input type="text" name="perimeter_se" value="10.0" required><br>
+
+            <label for="area_se">area_se:</label>
+            <input type="text" name="area_se" value="100.0" required><br>
+
+            <label for="smoothness_se">smoothness_se:</label>
+            <input type="text" name="smoothness_se" value="0.02" required><br>
+
+            <label for="compactness_se">compactness_se:</label>
+            <input type="text" name="compactness_se" value="0.05" required><br>
+
+            <label for="concavity_se">concavity_se:</label>
+            <input type="text" name="concavity_se" value="0.02" required><br>
+
+            <label for="concave_points_se">concave_points_se:</label>
+            <input type="text" name="concave_points_se" value="0.01" required><br>
+
+            <label for="symmetry_se">symmetry_se:</label>
+            <input type="text" name="symmetry_se" value="0.03" required><br>
+
+            <label for="fractal_dimension_se">fractal_dimension_se:</label>
+            <input type="text" name="fractal_dimension_se" value="0.005" required><br>
+
+            <label for="radius_worst">radius_worst:</label>
+            <input type="text" name="radius_worst" value="20.0" required><br>
+
+            <label for="texture_worst">texture_worst:</label>
+            <input type="text" name="texture_worst" value="30.0" required><br>
+
+            <label for="perimeter_worst">perimeter_worst:</label>
+            <input type="text" name="perimeter_worst" value="150.0" required><br>
+
+            <label for="area_worst">area_worst:</label>
+            <input type="text" name="area_worst" value="1000.0" required><br>
+
+            <label for="smoothness_worst">smoothness_worst:</label>
+            <input type="text" name="smoothness_worst" value="0.18" required><br>
+
+            <label for="compactness_worst">compactness_worst:</label>
+            <input type="text" name="compactness_worst" value="0.35" required><br>
+
+            <label for="concavity_worst">concavity_worst:</label>
+            <input type="text" name="concavity_worst" value="0.50" required><br>
+
+            <label for="concave_points_worst">concave_points_worst:</label>
+            <input type="text" name="concave_points_worst" value="0.30" required><br>
+
+            <label for="symmetry_worst">symmetry_worst:</label>
+            <input type="text" name="symmetry_worst" value="0.40" required><br>
+
+            <label for="fractal_dimension_worst">fractal_dimension_worst:</label>
+            <input type="text" name="fractal_dimension_worst" value="0.10" required><br>
+
+            <br>
+            <button type="submit">Prédire</button>
+        </form>
+
+        <hr>
+
+        <!-- Formulaire pour le diabète -->
+        <h2>Prédire le Diabète</h2>
+        <form action="/predict_diabetes" method="POST">
+            <label for="model_type">Choisir le modèle:</label>
+            <select name="model_type" id="model_type">
+                <option value="KNN">KNN</option>
+                <option value="Naive Bayes">Naive Bayes</option>
+            </select>
+            <br><br>
+
+            <!-- Caractéristiques pour le diabète (préremplies pour un résultat diabétique) -->
+            <label for="pregnancies">pregnancies:</label>
+            <input type="text" name="pregnancies" value="3" required><br>
+
+            <label for="glucose">glucose:</label>
+            <input type="text" name="glucose" value="190" required><br>
+
+            <label for="blood_pressure">blood_pressure:</label>
+            <input type="text" name="blood_pressure" value="70" required><br>
+
+            <label for="skin_thickness">skin_thickness:</label>
+            <input type="text" name="skin_thickness" value="35" required><br>
+
+            <label for="insulin">insulin:</label>
+            <input type="text" name="insulin" value="100" required><br>
+
+            <label for="bmi">bmi:</label>
+            <input type="text" name="bmi" value="31.6" required><br>
+
+            <label for="diabetes_pedigree_function">diabetes_pedigree_function:</label>
+            <input type="text" name="diabetes_pedigree_function" value="0.5" required><br>
+
+            <label for="age">age:</label>
+            <input type="text" name="age" value="55" required><br>
+
+            <br>
+            <button type="submit">Prédire</button>
+        </form>
+    </div>
+
+</body>
+</html>
